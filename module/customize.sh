@@ -25,6 +25,7 @@ fi
 SYS_LOCALE="${SYS_LOCALE%%,*}"
 case "$SYS_LOCALE" in
   ru|ru-*|ru_*) UI_LOCALE=ru ;;
+  uk|uk-*|uk_*) UI_LOCALE=uk ;;
   *) UI_LOCALE=en ;;
 esac
 if [ -d "$MODPATH/webroot" ]; then
@@ -32,6 +33,8 @@ if [ -d "$MODPATH/webroot" ]; then
 fi
 if [ "$UI_LOCALE" = ru ]; then
   ui_print "- WebUI: русский (системный язык Android)"
+elif [ "$UI_LOCALE" = uk ]; then
+  ui_print "- WebUI: українська (системна мова Android)"
 else
   ui_print "- WebUI: English (Android system language)"
 fi
@@ -59,6 +62,11 @@ if [ "$UI_LOCALE" = ru ]; then
   ui_print "- Автозагрузка после одной обычной перезагрузки."
   ui_print "- Ручная активация allow_load не требуется."
   ui_print "- Отключение: su -c 'touch /data/adb/hma-uidfake/disable_load'"
+  ui_print "- Готово"
+elif [ "$UI_LOCALE" = uk ]; then
+  ui_print "- Автозавантаження після одного звичайного перезавантаження."
+  ui_print "- Ручна активація allow_load не потрібна."
+  ui_print "- Вимкнення: su -c 'touch /data/adb/hma-uidfake/disable_load'"
   ui_print "- Готово"
 else
   ui_print "- Compatible kernels load automatically after the normal reboot."
