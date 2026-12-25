@@ -5,7 +5,8 @@
 const HMA_UI_LOCALE = (() => {
   const stored = window.HMA_UIDFAKE_INSTALL_LOCALE;
   const browser = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
-  return /^ru(?:[-_]|$)/i.test(stored || browser) ? "ru" : "en";
+  const m = /^(ru|uk)(?:[-_]|$)/i.exec(stored || browser);
+  return m ? m[1].toLowerCase() : "en";
 })();
 document.documentElement.lang = HMA_UI_LOCALE;
 const HMA_RU = Object.freeze({
@@ -131,26 +132,152 @@ const HMA_RU = Object.freeze({
   "Not valid JSON: ": "Ошибка JSON: ",
   "install: package list unavailable": "Не удалось получить список приложений"
 });
+const HMA_UK = Object.freeze({
+  "About": "Про модуль",
+  "Add rule": "Додати правило",
+  "All": "Усі",
+  "App rule": "Правило додатка",
+  "Back": "Назад",
+  "Backup & restore": "Резервне копіювання",
+  "Blacklist": "Чорний список",
+  "Blacklist hides the apps a rule lists. Whitelist hides every app except the ones a rule lists -- an app with a rule and nothing listed is hidden from everything, so check the rules before switching.": "Чорний список приховує вибрані додатки. Білий список приховує все, крім вибраних. Якщо в правилі з білим списком нічого не вказано, буде приховано всі додатки. Перевірте налаштування перед перемиканням.",
+  "Cancel": "Скасувати",
+  "Clear": "Очистити",
+  "Config": "Конфігурація",
+  "Copied": "Скопійовано",
+  "Copy": "Копіювати",
+  "Copy failed": "Не вдалося скопіювати",
+  "Copy path": "Копіювати шлях",
+  "Create": "Створити",
+  "Current config": "Поточна конфігурація",
+  "Dark": "Темна",
+  "Default": "За замовчуванням",
+  "Default for apps without a mode of their own": "Режим для додатків без власних налаштувань",
+  "Default mode": "Режим за замовчуванням",
+  "Delete template": "Видалити шаблон",
+  "Done": "Готово",
+  "For an app you name as a caller, the kernel reports the uids you list as free, so a scan of /proc or a uid lookup does not turn them up.": "Для вибраного додатка ядро повідомляє, що UID вказаних прихованих додатків відсутні. Тому перевірка /proc або пошук за UID їх не виявляє.",
+  "Hidden apps": "Приховані додатки",
+  "Hide everything": "Приховати все",
+  "Hide system apps": "Приховувати системні додатки",
+  "Hide system apps too": "Приховувати й системні додатки",
+  "How it works": "Як це працює",
+  "Include system apps": "Включити системні додатки",
+  "Independent policy change cancelled": "Перехід на окремі правила скасовано",
+  "It is a kernel-side guard. It does not hook the Java framework, so an app that asks PackageManager, ActivityManager or a ContentProvider for an installed package can still be told it exists. Hiding an icon, hiding from the launcher and per-hook switches are not implemented here. Treat this as one layer, not a complete hiding system.": "Це захист на рівні ядра. Модуль не перехоплює Java API: PackageManager, ActivityManager і ContentProvider можуть повідомити про встановлений додаток. Приховування іконок, записів лаунчера та окремі Java-хуки не реалізовані. Використовуйте його як додатковий шар, а не повну систему приховування.",
+  "Kernel module": "Модуль ядра",
+  "Kernel status unavailable": "Стан ядра недоступний",
+  "Kernel-side uid guard. Apps you hide here look uninstalled.": "Захист UID на рівні ядра. Приховані додатки виглядають невстановленими.",
+  "Licence": "Ліцензія",
+  "Light": "Світла",
+  "Loading...": "Завантаження...",
+  "Manage apps": "Керування додатками",
+  "Members": "Учасники",
+  "Mode": "Режим",
+  "Name": "Назва",
+  "New template": "Новий шаблон",
+  "No packages. Is the module installed?": "Список пакетів порожній. Чи встановлено модуль?",
+  "No rule for this app.": "Для цього додатка правило не задано.",
+  "No templates yet. A template is a named list of apps you can give to many rules.": "Шаблонів поки немає. Шаблон — це іменований список додатків, який можна використовувати в кількох правилах.",
+  "Nothing matches": "Нічого не знайдено",
+  "Raw config": "JSON-конфігурація",
+  "Remove rule": "Видалити правило",
+  "Rename": "Перейменувати",
+  "Restore": "Відновити",
+  "Revert": "Скасувати зміни",
+  "Rule source": "Джерело правил",
+  "Rules active in kernel": "Активні правила в ядрі",
+  "Save": "Зберегти",
+  "Saved": "Збережено",
+  "Saving will create an independent UID policy. It takes priority over the HMA/HMA-OSS config. Continue?": "Збереження створить окремі правила UID. Вони матимуть пріоритет над HMA/HMA-OSS. Продовжити?",
+  "Search package or uid": "Пошук пакета або UID",
+  "Search template": "Пошук шаблону",
+  "Select apps": "Вибрати додатки",
+  "Settings": "Налаштування",
+  "Source": "Вихідний код",
+  "Summary": "Зведення",
+  "Syscall hooks": "Перехоплення системних викликів",
+  "System": "Системні",
+  "Template": "Шаблон",
+  "Templates": "Шаблони",
+  "That template is gone.": "Цей шаблон більше не існує.",
+  "The config has to be a JSON object": "Конфігурація має бути JSON-об’єктом",
+  "The screen layout follows the HMA-OSS app because these settings are familiar in that shape. It is an independent reimplementation for this module, not a copy of its code.": "Інтерфейс використовує знайому структуру екранів HMA-OSS, бо ці налаштування звичні саме в такому вигляді. Це незалежна реалізація для цього модуля, а не копія коду.",
+  "Theme": "Тема",
+  "User": "Користувацькі",
+  "Validate & save": "Перевірити та зберегти",
+  "Validate & write": "Перевірити та записати",
+  "What it does": "Що робить модуль",
+  "What it does not do": "Чого модуль не робить",
+  "Where the config lives": "Де зберігаються налаштування",
+  "Whitelist": "Білий список",
+  "With rule": "З правилами",
+  "answering over kaux": "зв’язок через kaux",
+  "copy or paste a config": "копіювання або вставлення конфігурації",
+  "copy the config, paste one back": "скопіювати конфігурацію або вставити назад",
+  "edit the JSON by hand": "редагувати JSON вручну",
+  "hide everything": "приховувати все",
+  "hide system apps from it too": "приховувати від нього також системні додатки",
+  "module information": "інформація про модуль",
+  "no ksu.exec: open this page from the KernelSU manager": "немає ksu.exec: відкрийте сторінку з менеджера KernelSU",
+  "no rules yet": "правил поки немає",
+  "no templates yet": "шаблонів поки немає",
+  "none listed": "нічого не вибрано",
+  "none yet": "поки немає",
+  "not answering": "немає відповіді",
+  "not in the package list": "немає в списку пакетів",
+  "nothing hidden yet": "поки нічого не приховано",
+  "off by default: a framework package made absent breaks a device": "за замовчуванням вимкнено: приховування системних пакетів може порушити роботу пристрою",
+  "paste a config here": "вставте конфігурацію сюди",
+  "this app sees no other app at all": "цей додаток не бачить жодного іншого додатка",
+  "version unknown": "версія невідома",
+  "what this does and does not cover": "можливості та обмеження",
+  "unavailable": "недоступно",
+  "none (idle)": "немає (очікування)",
+  " (absent)": " (відсутній)",
+  " · system": " · системний",
+  " · user": " · користувацький",
+  " app": " додаток",
+  "rule": "правило",
+  " rule": " правило",
+  "APK inodes": "APK inode",
+  "native": "основних",
+  "compat": "сумісності",
+  "name, e.g. banking": "назва, напр. banking",
+  "A template with that name already exists": "Шаблон із такою назвою вже існує",
+  "none": "немає",
+  "system": "системний",
+  "Default follows the module-wide mode (": "Типово використовується загальний режим модуля (",
+  "). Blacklist hides what is listed; whitelist hides everything except what is listed.": "). Чорний список приховує перелічене; білий список приховує все, крім переліченого.",
+  "Config format version ": "Версія формату конфігурації ",
+  ". Every change is written through sync-tool, which keeps one .bak and pushes the new policy to the kernel in the same step.": ". Кожна зміна записується через sync-tool, який зберігає одну копію .bak і водночас передає нові правила в ядро.",
+  " -- outside the modules directory, so a module update does not replace it. One .bak is kept beside it.": " — поза каталогом модулів, тому оновлення модуля їх не замінює. Поруч зберігається одна копія .bak.",
+  "Not valid JSON: ": "Некоректний JSON: ",
+  "install: package list unavailable": "Не вдалося отримати список пакетів"
+});
+
 function t(value) {
-  if (HMA_UI_LOCALE !== "ru" || typeof value !== "string") return value;
-  if (Object.prototype.hasOwnProperty.call(HMA_RU, value)) return HMA_RU[value];
+  if (HMA_UI_LOCALE === "en" || typeof value !== "string") return value;
+  const uk = HMA_UI_LOCALE === "uk";
+  const dict = uk ? HMA_UK : HMA_RU;
+  if (Object.prototype.hasOwnProperty.call(dict, value)) return dict[value];
   const forms = (n, one, few, many) =>
     n % 10 === 1 && n % 100 !== 11 ? one :
     n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
   let m;
   if ((m = /^(\d+) apps? with a rule$/.exec(value)))
-    return m[1] + " " + forms(+m[1], "приложение с правилом", "приложения с правилом", "приложений с правилами");
+    return m[1] + " " + (uk ? forms(+m[1], "додаток із правилом", "додатки з правилом", "додатків із правилами") : forms(+m[1], "приложение с правилом", "приложения с правилом", "приложений с правилами"));
   if ((m = /^(\d+) apps?$/.exec(value)))
-    return m[1] + " " + forms(+m[1], "приложение", "приложения", "приложений");
+    return m[1] + " " + (uk ? forms(+m[1], "додаток", "додатки", "додатків") : forms(+m[1], "приложение", "приложения", "приложений"));
   if ((m = /^(\d+) templates?$/.exec(value)))
-    return m[1] + " " + forms(+m[1], "шаблон", "шаблона", "шаблонов");
-  if ((m = /^(\d+) listed$/.exec(value))) return "Выбрано: " + m[1];
-  if ((m = /^(\d+) selected$/.exec(value))) return "Выбрано: " + m[1];
-  if ((m = /^version (.+)$/.exec(value))) return "Версия " + m[1];
+    return m[1] + " " + (uk ? forms(+m[1], "шаблон", "шаблони", "шаблонів") : forms(+m[1], "шаблон", "шаблона", "шаблонов"));
+  if ((m = /^(\d+) listed$/.exec(value))) return (uk ? "Вибрано: " : "Выбрано: ") + m[1];
+  if ((m = /^(\d+) selected$/.exec(value))) return (uk ? "Вибрано: " : "Выбрано: ") + m[1];
+  if ((m = /^version (.+)$/.exec(value))) return (uk ? "Версія " : "Версия ") + m[1];
   if ((m = /^uid (\d+) · (system|user) app$/.exec(value)))
-    return "UID " + m[1] + " · " + (m[2] === "system" ? "системное" : "пользовательское") + " приложение";
+    return "UID " + m[1] + " · " + (m[2] === "system" ? (uk ? "системний" : "системное") : (uk ? "користувацький" : "пользовательское")) + (uk ? " додаток" : " приложение");
   if ((m = /^uid (\d+) · system · (.*)$/.exec(value)))
-    return "UID " + m[1] + " · системное · " + t(m[2]);
+    return "UID " + m[1] + (uk ? " · системний · " : " · системное · ") + t(m[2]);
   if ((m = /^uid (\d+) · (.*)$/.exec(value))) return "UID " + m[1] + " · " + t(m[2]);
   if ((m = /^(.+) \+ (\d+) templates?$/.exec(value)))
     return t(m[1]) + " + " + t(m[2] + " templates");
