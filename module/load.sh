@@ -9,6 +9,9 @@ uidfake_status() {
   if grep -q 'HMA_UIDFAKE_INSTALL_LOCALE = "ru"' "$_status_dir/webroot/locale.js" 2>/dev/null; then
     _status_label='❌ Не работает'
   fi
+  if grep -q 'HMA_UIDFAKE_INSTALL_LOCALE = "uk"' "$_status_dir/webroot/locale.js" 2>/dev/null; then
+    _status_label='❌ Не працює'
+  fi
   awk -v message="$_status_label — $_status_reason" '
     /^description=/ { print "description=" message; next }
     { print }
